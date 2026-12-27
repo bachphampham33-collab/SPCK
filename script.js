@@ -188,7 +188,7 @@
             const activeCat = document.querySelector(".cat-btn.active").dataset.category;
             const sortBy = sortSelect.value;
             let filtered = products.filter(p => {
-                const matchName = p.name.toLowerCase().includes(keyword) || p.shortSpec.toLowerCase().includes(keyword);
+                const matchName = p.name.toLowerCase().includes(keyword) || p.shortSpec.toLowerCase().includes(keyword) || p.category.toLowerCase().includes(keyword);
                 const matchPrice = p.price <= maxPrice;
                 const matchCat = activeCat === "all" || p.category === activeCat;
                 return matchName && matchPrice && matchCat;
