@@ -293,9 +293,22 @@
             compareModal.classList.remove("open"); authModal.classList.remove("open"); overlay.classList.remove("active");
         }
 
-        document.getElementById("themeToggle").addEventListener("click", () => {
+        const themeToggle = document.getElementById("themeToggle");
+        function setTheme(theme) {
             const html = document.documentElement;
-            html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+            const isDark = theme === "dark";
+            html.setAttribute("data-theme", isDark ? "dark" : "light");
+            const themeIcon = themeToggle.querySelector("i");
+            themeIcon.classList.toggle("fa-moon", !isDark);
+            themeIcon.classList.toggle("fa-sun", isDark);
+            const label = isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
+            themeToggle.title = label;
+            themeToggle.setAttribute("aria-label", label);
+            localStorage.setItem("techzone_theme", isDark ? "dark" : "light");
+        }
+        setTheme(localStorage.getItem("techzone_theme") === "dark" ? "dark" : "light");
+        themeToggle.addEventListener("click", () => {
+            setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
         });
         document.getElementById("cartBtn").addEventListener("click", () => { closeAllModals(); cartDrawer.classList.add("open"); overlay.classList.add("active"); });
         document.getElementById("openCompareBtn").addEventListener("click", () => { closeAllModals(); openCompareModal(); });
